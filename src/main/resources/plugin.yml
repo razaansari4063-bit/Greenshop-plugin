@@ -4,6 +4,7 @@ main: com.example.greenshop.GreenShopPlugin
 api-version: 1.21
 commands:
   money:
-    description: Check your green money balance
-    usage: /money
+    description: Check balance
+  shop:
+    description: Open in-game shop GUI
     

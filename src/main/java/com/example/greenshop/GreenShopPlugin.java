@@ -23,11 +23,11 @@ public class GreenShopPlugin extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         Bukkit.getPluginManager().registerEvents(this, this);
-        getLogger().info("GreenShop Expanded GUI Plugin enabled!");
+        getLogger().info("GreenShop GUI Plugin enabled!");
     }
 
     public double getBalance(UUID uuid) {
-        return balances.getOrDefault(uuid, 2000000.0); // Starting balance $2M taaki combat items test kar sako
+        return balances.getOrDefault(uuid, 2000000.0);
     }
 
     public void setBalance(UUID uuid, double amount) {
@@ -49,14 +49,13 @@ public class GreenShopPlugin extends JavaPlugin implements Listener {
         return false;
     }
 
-    // Main Categories Menu
     private void openMainShopMenu(Player player) {
         Inventory menu = Bukkit.createInventory(null, 9, ChatColor.GREEN + "Green Shop - Categories");
 
-        menu.setItem(2, createGuiItem(Material.STONE, ChatColor.GREEN + "Blocks Shop", "Buy & Sell all non-ore blocks"));
-        menu.setItem(3, createGuiItem(Material.DIAMOND_ORE, ChatColor.GREEN + "Ores Shop", "Sell only all types of ores"));
-        menu.setItem(5, createGuiItem(Material.SUGAR_CANE, ChatColor.GREEN + "Farming Shop", "Buy & Sell crops, bamboo, sugarcane"));
-        menu.setItem(6, createGuiItem(Material.NETHERITE_SWORD, ChatColor.GREEN + "Combat Shop", "Buy-only armor, tools, weapons, totems ($1M)"));
+        menu.setItem(2, createGuiItem(Material.STONE, ChatColor.GREEN + "Blocks Shop", "Buy & Sell blocks"));
+        menu.setItem(3, createGuiItem(Material.DIAMOND_ORE, ChatColor.GREEN + "Ores Shop", "Sell only ores"));
+        menu.setItem(5, createGuiItem(Material.SUGAR_CANE, ChatColor.GREEN + "Farming Shop", "Buy & Sell farming items"));
+        menu.setItem(6, createGuiItem(Material.NETHERITE_SWORD, ChatColor.GREEN + "Combat Shop", "Buy-only combat items ($1M)"));
 
         player.openInventory(menu);
     }
@@ -94,7 +93,6 @@ public class GreenShopPlugin extends JavaPlugin implements Listener {
             return;
         }
 
-        // Inside Sub-Menus: Left Click to Buy, Right Click to Sell
         double buyPrice = getBuyPrice(mat);
         double sellPrice = getSellPrice(mat);
 
@@ -183,11 +181,11 @@ public class GreenShopPlugin extends JavaPlugin implements Listener {
         if (mat == Material.BOW) return 500000.0;
         if (mat == Material.STONE || mat == Material.OAK_LOG || mat == Material.DIRT || mat == Material.GLASS) return 20.0;
         if (mat == Material.SUGAR_CANE || mat == Material.BAMBOO || mat == Material.WHEAT || mat == Material.CARROT) return 15.0;
-        return 0.0; // Ores cannot be bought
+        return 0.0;
     }
 
     private double getSellPrice(Material mat) {
-        if (mat == Material.NETHERITE_SWORD || mat == Material.NETHERITE_CHESTPLATE || mat == Material.TOTEM_OF_UNDYING || mat == Material.BOW) return 0.0; // Combat cannot be sold
+        if (mat == Material.NETHERITE_SWORD || mat == Material.NETHERITE_CHESTPLATE || mat == Material.TOTEM_OF_UNDYING || mat == Material.BOW) return 0.0;
         if (mat == Material.DIAMOND) return 500.0;
         if (mat == Material.GOLD_INGOT) return 200.0;
         if (mat == Material.IRON_INGOT) return 100.0;

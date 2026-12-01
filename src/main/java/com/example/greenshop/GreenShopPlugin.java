@@ -196,7 +196,7 @@ public class GreenShopPlugin extends JavaPlugin implements Listener {
         if (mat == Material.OAK_LOG) return 12.0;
         if (mat == Material.DIRT) return 5.0;
         if (mat == Material.GLASS) return 15.0;
-        if (mat == Material.SUGAR_Ceni || mat == Material.BAMBOO) return 8.0;
+        if (mat == Material.SUGAR_CANE || mat == Material.BAMBOO) return 8.0;
         if (mat == Material.WHEAT || mat == Material.CARROT) return 10.0;
         return 0.0;
     }

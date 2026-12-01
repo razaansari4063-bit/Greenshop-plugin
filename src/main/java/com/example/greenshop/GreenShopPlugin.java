@@ -52,10 +52,10 @@ public class GreenShopPlugin extends JavaPlugin implements Listener {
     private void openMainShopMenu(Player player) {
         Inventory menu = Bukkit.createInventory(null, 9, ChatColor.GREEN + "Green Shop - Categories");
 
-        menu.setItem(2, createGuiItem(Material.STONE, ChatColor.GREEN + "Blocks Shop", "Buy & Sell blocks"));
-        menu.setItem(3, createGuiItem(Material.DIAMOND_ORE, ChatColor.GREEN + "Ores Shop", "Sell only ores"));
-        menu.setItem(5, createGuiItem(Material.SUGAR_CANE, ChatColor.GREEN + "Farming Shop", "Buy & Sell farming items"));
-        menu.setItem(6, createGuiItem(Material.NETHERITE_SWORD, ChatColor.GREEN + "Combat Shop", "Buy-only combat items ($1M)"));
+        menu.setItem(2, createGuiItem(Material.STONE, "Blocks Shop", "Buy & Sell blocks"));
+        menu.setItem(3, createGuiItem(Material.DIAMOND_ORE, "Ores Shop", "Sell only ores"));
+        menu.setItem(5, createGuiItem(Material.SUGAR_CANE, "Farming Shop", "Buy & Sell farming items"));
+        menu.setItem(6, createGuiItem(Material.NETHERITE_SWORD, "Combat Shop", "Buy-only combat items ($1M)"));
 
         player.openInventory(menu);
     }
@@ -64,7 +64,7 @@ public class GreenShopPlugin extends JavaPlugin implements Listener {
         ItemStack item = new ItemStack(mat);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.setDisplayName(name);
+            meta.setDisplayName(ChatColor.GREEN + name);
             meta.setLore(Collections.singletonList(ChatColor.YELLOW + desc));
             item.setItemMeta(meta);
         }
@@ -74,7 +74,7 @@ public class GreenShopPlugin extends JavaPlugin implements Listener {
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
         String title = event.getView().getTitle();
-        if (!title.startsWith(ChatColor.GREEN)) return;
+        if (!title.startsWith(ChatColor.GREEN + "")) return;
         event.setCancelled(true);
 
         if (!(event.getWhoClicked() instanceof Player player)) return;

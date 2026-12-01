@@ -1,0 +1,9 @@
+name: GreenShopPlugin
+version: 1.0
+main: com.example.greenshop.GreenShopPlugin
+api-version: 1.21
+commands:
+  money:
+    description: Check your green money balance
+    usage: /money
+    
